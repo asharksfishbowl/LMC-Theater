@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --theater-bg: #080508;
+  --theater-bg-soft: #120a0e;
+  --theater-panel: #1c1015;
+  --theater-panel-raised: #26161c;
+  --theater-curtain: #6e1828;
+  --theater-curtain-deep: #3d0c16;
+  --theater-gold: #e8c96a;
+  --theater-gold-bright: #ffe9a8;
+  --theater-gold-dim: #9a7b3c;
+  --theater-cream: #f3e6d0;
+  --theater-muted: #a89484;
+  --theater-border: #4a2830;
+  --theater-glow: rgba(232, 201, 106, 0.35);
+  --theater-danger: #f87171;
+}
+
+@theme inline {
+  --color-theater-bg: var(--theater-bg);
+  --color-theater-bg-soft: var(--theater-bg-soft);
+  --color-theater-panel: var(--theater-panel);
+  --color-theater-panel-raised: var(--theater-panel-raised);
+  --color-theater-curtain: var(--theater-curtain);
+  --color-theater-curtain-deep: var(--theater-curtain-deep);
+  --color-theater-gold: var(--theater-gold);
+  --color-theater-gold-bright: var(--theater-gold-bright);
+  --color-theater-gold-dim: var(--theater-gold-dim);
+  --color-theater-cream: var(--theater-cream);
+  --color-theater-muted: var(--theater-muted);
+  --color-theater-border: var(--theater-border);
+  --color-theater-danger: var(--theater-danger);
+  --font-display: var(--font-cinzel);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--theater-bg);
+  color: var(--theater-cream);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Marquee bulb chase */
+@keyframes marquee-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-flicker {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.92;
+  }
+}
+
+.theater-curtain-bg {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #4a1020 0%, transparent 55%),
+    radial-gradient(ellipse 40% 100% at 0% 50%, var(--theater-curtain-deep) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 100% at 100% 50%, var(--theater-curtain-deep) 0%, transparent 70%),
+    linear-gradient(180deg, var(--theater-bg-soft) 0%, var(--theater-bg) 45%, #050304 100%);
+}
+
+.theater-marquee-lights {
+  background-image: radial-gradient(
+    circle,
+    var(--theater-gold-bright) 38%,
+    var(--theater-gold) 42%,
+    transparent 44%
+  );
+  background-size: 1.15rem 1.15rem;
+  animation: marquee-glow 2.8s ease-in-out infinite;
+}
+
+.theater-marquee-text {
+  font-family: var(--font-cinzel), Georgia, serif;
+  color: var(--theater-gold-bright);
+  text-shadow:
+    0 0 12px var(--theater-glow),
+    0 0 32px rgba(232, 201, 106, 0.2),
+    0 2px 0 var(--theater-curtain-deep);
+  animation: marquee-flicker 6s infinite;
+}
+
+.theater-label {
+  font-family: var(--font-cinzel), Georgia, serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--theater-gold-dim);
+  font-size: 0.7rem;
+}
+
+.theater-panel {
+  border: 1px solid var(--theater-border);
+  background: linear-gradient(
+    165deg,
+    var(--theater-panel-raised) 0%,
+    var(--theater-panel) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 106, 0.06) inset,
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.theater-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--theater-border);
+  background: #0c0608;
+  padding: 0.75rem 1rem;
+  color: var(--theater-cream);
+}
+
+.theater-input:focus {
+  outline: none;
+  border-color: var(--theater-gold-dim);
+  box-shadow: 0 0 0 2px rgba(232, 201, 106, 0.15);
+}
+
+.theater-btn-primary {
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, var(--theater-gold-bright) 0%, var(--theater-gold) 55%, var(--theater-gold-dim) 100%);
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  color: #1a0f08;
+  box-shadow: 0 2px 12px rgba(232, 201, 106, 0.25);
+}
+
+.theater-btn-primary:disabled {
+  opacity: 0.45;
+}
+
+.theater-btn-ghost {
+  border-radius: 0.5rem;
+  border: 1px solid var(--theater-border);
+  padding: 0.5rem 1rem;
+  color: var(--theater-muted);
+}
+
+.theater-btn-ghost:hover {
+  border-color: var(--theater-gold-dim);
+  color: var(--theater-cream);
+}
+
+.theater-chip {
+  border-radius: 9999px;
+  border: 1px solid var(--theater-border);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--theater-muted);
+}
+
+.theater-chip-active {
+  border-color: var(--theater-gold);
+  background: rgba(232, 201, 106, 0.12);
+  color: var(--theater-gold-bright);
+}
+
+.theater-ticket-stub {
+  border: 2px dashed var(--theater-gold-dim);
+  background: linear-gradient(135deg, #1a1210 0%, #0f0c0a 100%);
+}

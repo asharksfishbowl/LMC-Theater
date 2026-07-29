@@ -1,0 +1,12 @@
+node_modules
+.next
+data
+.git
+.env
+.env.*
+deploy
+docs
+docker-compose.yml
+README.md
+api
+db

@@ -1,0 +1,8 @@
+# Jetson Nano (ARM64). Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.jetson.yml up -d --build
+services:
+  app:
+    platform: linux/arm64
+    build:
+      args:
+        TARGETPLATFORM: linux/arm64
